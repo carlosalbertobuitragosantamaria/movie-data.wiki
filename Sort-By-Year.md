@@ -22,3 +22,42 @@ movieDataArray.sort((a, b) => {
         return b - a;
     });
 ```
+
+`movieDataArray.sort()` each array and compares it will all other arrays. Remember the shape of our arrays?:
+
+```javascript
+[ "title", { info } ]
+```
+
+to access the year we would type:
+
+```javascript
+movie[1].year
+```
+So to add this to our `sort()` function:
+
+```javascript
+movieDataArray.sort((a, b) => {
+        return b[1].year - a[1].year;
+    });
+```
+
+That's all. Of course to implement that we need a button:
+
+```javascript
+const sortByYear = document.querySelector('.sort-by-year__button');
+```
+
+and an event listener:
+
+```javascript
+sortByYear.addEventListener('click', () => {
+    movieDataArray.sort((a, b) => {
+        return b[1]?.year - a[1]?.year;
+    });
+    render();
+});
+```
+Note that here we also added our `render()` function. 
+
+That's it really.
