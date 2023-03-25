@@ -110,5 +110,9 @@ const render = () => {
     });
 };
 ```
+And so this piece of go goes at the end of the js file which does its magic:
 
+```javascript 
+render()
+```
 
